@@ -70,14 +70,13 @@ jobs:
       - name: Dart tests
         run: dart test
 
-      - name: Build (Dart → JS+Wasm, then TS)
-        run: pnpm run build
-
-      - name: Vitest (unit, e2e, browser) with coverage
-        run: pnpm run test:vitest
-
       - name: Lint
         run: pnpm run lint
+
+      # Runs the vitest suite with coverage too, through the `prebuild`
+      # script, so there is no separate test step.
+      - name: Build (Dart → JS+Wasm, then TS)
+        run: pnpm run build
 
       - name: Prettier (format check)
         run: pnpm run format:check
