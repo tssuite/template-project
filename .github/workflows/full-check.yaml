@@ -17,6 +17,11 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    # One test file at a time: tests with real timers, sockets or servers
+    # starve each other on a hosted runner. Locally the files run in
+    # parallel.
+    env:
+      VITEST_MAX_WORKERS: 1
 
     steps:
       - name: Checkout
@@ -70,14 +75,12 @@ jobs:
       - name: Dart tests
         run: dart test
 
-      - name: Build (Dart → JS+Wasm, then TS)
-        run: pnpm run build
-
-      - name: Vitest (unit, e2e, browser) with coverage
-        run: pnpm run test:vitest
-
       - name: Lint
         run: pnpm run lint
+
+      # Runs the tests too, through the `prebuild` script.
+      - name: Build (Dart → JS+Wasm, then TS)
+        run: pnpm run build
 
       - name: Prettier (format check)
         run: pnpm run format:check

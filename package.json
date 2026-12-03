@@ -21,7 +21,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build && tsc && node dna/scripts/copy-readme-to-dist.js && node dna/scripts/copy-example-to-dist.js",
-    "test": "vitest run --coverage && pnpm run lint",
+    "test": "vitest run --coverage",
     "prebuild": "npm run test",
     "prepublishOnly": "npm run build",
     "lint": "eslint",
